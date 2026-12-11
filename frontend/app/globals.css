@@ -1,0 +1,217 @@
+@import "tailwindcss";
+@config "../tailwind.config.ts";
+
+@theme {
+  --color-background: #FAFAF8;
+  --color-surface: #FFFFFF;
+  --color-text-primary: #1A1A1A;
+  --color-text-secondary: #6B7280;
+  --color-border: #E5E7EB;
+  --color-brand-primary: #16A34A;
+  --color-brand-primary-hover: #15803D;
+  --color-cta: #EA580C;
+  --color-cta-hover: #C2410C;
+}
+
+/* ============================================================================== */
+/* DESIGN TOKENS (LIGHT MODE SCOPED ONLY — DARK MODE UNTOUCHED) */
+/* ============================================================================== */
+
+:root, html.light {
+  --color-bg: #FAFAF8;
+  --color-surface: #FFFFFF;
+  --color-surface-alt: #FFFFFF;
+  --color-border: #E5E7EB;
+  --color-text-primary: #1A1A1A;
+  --color-text-secondary: #6B7280;
+  --color-accent: #16A34A;
+  --color-accent-hover: #15803D;
+  --color-cta: #EA580C;
+  --color-cta-hover: #C2410C;
+  --color-price: #16A34A;
+  --color-price-strike: #6B7280;
+  --color-badge-bg: #16A34A;
+  --color-badge-text: #FFFFFF;
+  --color-danger: #E5484D;
+
+  --background: #FAFAF8;
+  --foreground: #1A1A1A;
+}
+
+html.dark {
+  --background: #020617;
+  --foreground: #f8fafc;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ============================================================================== */
+/* LIGHT MODE DESIGN TOKEN MAPPINGS */
+/* ============================================================================== */
+
+html.light body {
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+}
+
+html.light header {
+  background-color: rgba(255, 255, 255, 0.95) !important;
+  border-color: var(--color-border) !important;
+}
+
+/* Surfaces & Container Card Tokens in Light Mode */
+html.light .bg-slate-950:not(button):not(a):not(.btn) {
+  background-color: var(--color-bg) !important;
+}
+
+html.light .bg-slate-900:not(button):not(a):not(.btn),
+html.light .bg-slate-900\/90:not(button):not(a):not(.btn),
+html.light .bg-slate-900\/80:not(button):not(a):not(.btn),
+html.light .bg-slate-900\/70:not(button):not(a):not(.btn),
+html.light .bg-slate-900\/60:not(button):not(a):not(.btn),
+html.light .bg-slate-900\/50:not(button):not(a):not(.btn),
+html.light .bg-slate-900\/40:not(button):not(a):not(.btn) {
+  background-color: var(--color-surface) !important;
+  border-color: var(--color-border) !important;
+}
+
+html.light .bg-slate-950\/60,
+html.light .bg-slate-950\/50,
+html.light .bg-slate-950\/40,
+html.light .bg-slate-950\/80 {
+  background-color: var(--color-surface-alt) !important;
+  border-color: var(--color-border) !important;
+}
+
+html.light .border-slate-800,
+html.light .border-slate-800\/90,
+html.light .border-slate-800\/80,
+html.light .border-slate-800\/60 {
+  border-color: var(--color-border) !important;
+}
+
+/* Input & Select Box Light Mode Overrides */
+html.light input:not([type="checkbox"]):not([type="radio"]),
+html.light select,
+html.light textarea {
+  background-color: var(--color-bg) !important;
+  color: var(--color-text-primary) !important;
+  border-color: var(--color-border) !important;
+}
+
+html.light input::placeholder {
+  color: var(--color-text-secondary) !important;
+}
+
+/* Text Colors in Light Mode — WCAG AA High Contrast */
+html.light .text-white:not(button *):not(.bg-emerald-500 *):not(.bg-emerald-600 *):not(.bg-rose-500 *):not(.bg-slate-900 *):not(.bg-slate-950 *),
+html.light h1:not(button *):not(.bg-emerald-500 *),
+html.light h2:not(button *):not(.bg-emerald-500 *),
+html.light h3:not(button *):not(.bg-emerald-500 *),
+html.light h4:not(button *):not(.bg-emerald-500 *),
+html.light h5:not(button *):not(.bg-emerald-500 *) {
+  color: var(--color-text-primary) !important;
+}
+
+html.light .text-slate-200,
+html.light .text-slate-300 {
+  color: var(--color-text-primary) !important;
+}
+
+html.light .text-slate-400,
+html.light .text-slate-500 {
+  color: var(--color-text-secondary) !important;
+}
+
+html.light .text-emerald-400 {
+  color: var(--color-accent) !important;
+}
+
+/* Prices & Badges Tokens in Light Mode */
+html.light .text-emerald-400.font-black,
+html.light .text-emerald-400.font-bold {
+  color: var(--color-price) !important;
+}
+
+html.light .line-through {
+  color: var(--color-price-strike) !important;
+}
+
+html.light .bg-emerald-500\/10 {
+  background-color: rgba(0, 200, 150, 0.12) !important;
+}
+
+/* ============================================================================== */
+/* ACCENT BUTTON TOKENS FOR LIGHT MODE */
+/* ============================================================================== */
+
+html.light .bg-emerald-500,
+html.light button.bg-emerald-500,
+html.light a.bg-emerald-500 {
+  background-color: var(--color-accent) !important;
+  color: #ffffff !important;
+}
+
+html.light .bg-emerald-500:hover,
+html.light button.bg-emerald-500:hover,
+html.light a.bg-emerald-500:hover {
+  background-color: var(--color-accent-hover) !important;
+}
+
+html.light .bg-emerald-500 *,
+html.light button.bg-emerald-500 *,
+html.light a.bg-emerald-500 * {
+  color: #ffffff !important;
+}
+
+html.light .bg-emerald-600,
+html.light button.bg-emerald-600 {
+  background-color: var(--color-accent-hover) !important;
+  color: #ffffff !important;
+}
+
+html.light a.bg-slate-900,
+html.light button.bg-slate-900 {
+  background-color: var(--color-text-primary) !important;
+  color: #ffffff !important;
+  border-color: var(--color-border) !important;
+}
+
+html.light a.bg-slate-900 *,
+html.light button.bg-slate-900 * {
+  color: #ffffff !important;
+}
+
+html.light a.bg-slate-900:hover,
+html.light button.bg-slate-900:hover {
+  background-color: var(--color-accent) !important;
+  color: #ffffff !important;
+}
+
+html.light .bg-rose-500 {
+  background-color: var(--color-danger) !important;
+  color: #ffffff !important;
+}
+
+html.light .bg-rose-500 * {
+  color: #ffffff !important;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-accent, #00c896);
+  border-radius: 4px;
+}
